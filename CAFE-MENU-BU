@@ -1,0 +1,97 @@
+menu = {
+    "Pizza": 150,
+    "Burger": 80,
+    "Pasta": 120,
+    "Momos": 90,
+    "Sandwich": 60,
+    "Cold Drink": 40
+}
+
+order = {}
+
+while True:
+    print("\n===== CANTEEN ORDERING SYSTEM =====")
+    print("1. Display Menu")
+    print("2. Place Order")
+    print("3. View Order")
+    print("4. Generate Bill")
+    print("5. Clear Order")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("\n--- FOOD MENU ---")
+        for item, price in menu.items():
+            print(item, "- Rs.", price)
+
+    elif choice == "2":
+        print("\n--- FOOD MENU ---")
+        for item, price in menu.items():
+            print(item, "- Rs.", price)
+
+        item = input("Enter food item: ").title()
+
+        if item in menu:
+            qty = int(input("Enter quantity: "))
+
+            if qty > 0:
+                order[item] = order.get(item, 0) + qty
+                print("Item added successfully!")
+            else:
+                print("Quantity must be greater than 0.")
+        else:
+            print("Item not available!")
+
+    elif choice == "3":
+        if len(order) == 0:
+            print("Your order is empty.")
+        else:
+            subtotal = 0
+            print("\n--- YOUR ORDER ---")
+
+            for item, qty in order.items():
+                amount = menu[item] * qty
+                print(item, "x", qty, "=", amount)
+                subtotal += amount
+
+            print("Subtotal: Rs.", subtotal)
+
+    elif choice == "4":
+        if len(order) == 0:
+            print("Your order is empty.")
+        else:
+            subtotal = 0
+
+            print("\n--- FINAL BILL ---")
+
+            for item, qty in order.items():
+                amount = menu[item] * qty
+                print(item, "x", qty, "=", amount)
+                subtotal += amount
+
+            if subtotal >= 500:
+                discount = subtotal * 10 / 100
+            elif subtotal >= 300:
+                discount = subtotal * 5 / 100
+            else:
+                discount = 0
+
+            final_amount = subtotal - discount
+
+            print("Subtotal: Rs.", subtotal)
+            print("Discount: Rs.", discount)
+            print("Final Amount: Rs.", final_amount)
+
+   
+
+    elif choice == "5":
+        order.clear()
+        print("Order cleared successfully!")
+
+    elif choice == "6":
+        print("Thank you for visiting!")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
